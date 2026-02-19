@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECCB PTA Team - AI Solutions Presentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #2563eb; --secondary: #7c3aed; --success: #10b981;
+            --warning: #f59e0b; --info: #0891b2; --dark: #1e293b; --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--light); color: var(--dark); line-height: 1.6; }
+        
+        .header { background: var(--gradient); color: white; padding: 2.5rem 2rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; font-weight: 700; }
+        .header .subtitle { font-size: 1.3rem; opacity: 0.95; margin-top: 0.5rem; }
+        .header .time { font-size: 1rem; opacity: 0.85; margin-top: 0.75rem; }
+        
+        .nav-tabs { 
+            background: white; 
+            display: flex; 
+            flex-wrap: wrap; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            border-bottom: 2px solid var(--light);
+        }
+        .tab-button { 
+            flex: 1; 
+            min-width: 150px; 
+            padding: 1.2rem 1rem; 
+            border: none; 
+            background: white; 
+            color: var(--dark); 
+            cursor: pointer; 
+            font-size: 1rem; 
+            font-weight: 600; 
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+        .tab-button:hover { 
+            background: var(--light); 
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .tab-button.active { 
+            color: var(--primary); 
+            border-bottom-color: var(--primary); 
+            background: linear-gradient(to bottom, var(--light), white);
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 2.5rem; }
+        .tab-content { display: none; animation: fadeIn 0.6s ease; }
+        .tab-content.active { display: block; }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        .card { 
+            background: white; 
+            border-radius: 16px; 
+            padding: 2.5rem; 
+            margin-bottom: 2rem; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .card:hover { 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+            transform: translateY(-2px);
+        }
+        
+        .card h2 { 
+            color: var(--primary); 
+            margin-bottom: 1.5rem; 
+            font-size: 2rem;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .card h3 { 
+            color: var(--secondary); 
+            margin-top: 2rem; 
+            margin-bottom: 1.25rem; 
+            font-size: 1.5rem;
+        }
+        .card h4 {
+            color: var(--dark);
+            margin-top: 1rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .badge { 
+            display: inline-block; 
+            padding: 0.4rem 1rem; 
+            border-radius: 25px; 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            margin: 0.25rem;
+            letter-spacing: 0.3px;
+        }
+        .badge-success { background: var(--success); color: white; }
+        .badge-warning { background: var(--warning); color: white; }
+        .badge-info { background: var(--info); color: white; }
+        .badge-primary { background: var(--primary); color: white; }
+        .badge-secondary { background: var(--secondary); color: white; }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 2rem; 
+            margin: 2rem 0; 
+        }
+        
+        .grid-item { 
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+            padding: 2rem; 
+            border-radius: 12px; 
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        .grid-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .grid-item h4 { 
+            color: var(--primary); 
+            margin-bottom: 1rem; 
+            font-size: 1.3rem;
+        }
+        .grid-item p {
+            margin: 0.5rem 0;
+            line-height: 1.7;
+        }
+        
+        .workflow-step { 
+            display: flex; 
+            align-items: flex-start; 
+            margin: 2rem 0; 
+            padding: 1.5rem; 
+            background: var(--light); 
+            border-radius: 12px; 
+            position: relative;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        .workflow-step:hover {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .workflow-step::after { 
+            content: '↓'; 
+            position: absolute; 
+            left: 50%; 
+            bottom: -2.5rem; 
+            transform: translateX(-50%); 
+            font-size: 2.5rem; 
+            color: var(--primary); 
+            font-weight: bold;
+        }
+        .workflow-step:last-child::after { display: none; }
+        
+        .workflow-icon { 
+            width: 60px; 
+            height: 60px; 
+            background: var(--gradient); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            font-size: 1.6rem; 
+            font-weight: bold; 
+            margin-right: 1.5rem; 
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .workflow-content { flex: 1; }
+        .workflow-content h4 { 
+            color: var(--primary); 
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+        .workflow-content p {
+            line-height: 1.7;
+            margin: 0.5rem 0;
+        }
+        
+        .comparison-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 2rem 0; 
+            background: white; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+        .comparison-table th { 
+            background: var(--gradient); 
+            color: white; 
+            padding: 1.25rem; 
+            text-align: left; 
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .comparison-table td { 
+            padding: 1.25rem; 
+            border-bottom: 1px solid var(--light);
+        }
+        .comparison-table tr:hover { 
+            background: rgba(37, 99, 235, 0.03);
+        }
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .two-col { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 2.5rem; 
+            margin: 2rem 0; 
+        }
+        
+        .pros { 
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.15) 100%);
+            border-left: 5px solid var(--success); 
+            padding: 2rem; 
+            border-radius: 12px;
+        }
+        .cons { 
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0.15) 100%);
+            border-left: 5px solid var(--warning); 
+            padding: 2rem; 
+            border-radius: 12px;
+        }
+        
+        .pros h4 { color: var(--success); margin-bottom: 1.25rem; font-size: 1.4rem; }
+        .cons h4 { color: var(--warning); margin-bottom: 1.25rem; font-size: 1.4rem; }
+        
+        .pros ul, .cons ul { list-style: none; padding: 0; }
+        .pros li, .cons li { 
+            padding: 0.75rem 0; 
+            padding-left: 2.5rem; 
+            position: relative;
+            line-height: 1.6;
+        }
+        .pros li::before { 
+            content: '✓'; 
+            position: absolute; 
+            left: 0; 
+            color: var(--success); 
+            font-weight: bold; 
+            font-size: 1.5rem;
+        }
+        .cons li::before { 
+            content: '⚠'; 
+            position: absolute; 
+            left: 0; 
+            color: var(--warning); 
+            font-size: 1.3rem;
+        }
+        
+        .highlight-box { 
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.15) 100%);
+            border-left: 5px solid var(--primary); 
+            padding: 2rem; 
+            margin: 2rem 0; 
+            border-radius: 12px;
+        }
+        .highlight-box h4 { 
+            color: var(--primary); 
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .scenario-box { 
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(239, 68, 68, 0.08) 100%);
+            padding: 2rem; 
+            border-radius: 12px; 
+            margin: 2rem 0; 
+            border-left: 5px solid var(--warning);
+        }
+        .scenario-box h4 { 
+            color: var(--warning); 
+            margin-bottom: 1rem; 
+            font-size: 1.3rem;
+        }
+        
+        .alert { 
+            padding: 1.25rem 1.75rem; 
+            border-radius: 10px; 
+            margin: 1.5rem 0; 
+            border-left: 5px solid;
+            font-size: 1.05rem;
+        }
+        .alert-info { 
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(37, 99, 235, 0.15) 100%);
+            border-color: var(--primary); 
+            color: #1e40af;
+        }
+        .alert-success { 
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.15) 100%);
+            border-color: var(--success); 
+            color: #065f46;
+        }
+        .alert-warning { 
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.15) 100%);
+            border-color: var(--warning); 
+            color: #92400e;
+        }
+        
+        .timeline { position: relative; padding-left: 3rem; margin: 2rem 0; }
+        .timeline::before { 
+            content: ''; 
+            position: absolute; 
+            left: 0; 
+            top: 0; 
+            bottom: 0; 
+            width: 4px; 
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .timeline-item { 
+            padding: 1.5rem; 
+            margin-bottom: 2.5rem; 
+            background: white; 
+            border-radius: 12px; 
+            position: relative; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .timeline-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .timeline-item::before { 
+            content: ''; 
+            position: absolute; 
+            left: -3.5rem; 
+            top: 2rem; 
+            width: 18px; 
+            height: 18px; 
+            border-radius: 50%; 
+            background: var(--primary); 
+            border: 4px solid white; 
+            box-shadow: 0 0 0 4px var(--light);
+        }
+        
+        .button { 
+            display: inline-block; 
+            padding: 1rem 2rem; 
+            background: var(--gradient); 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            transition: all 0.3s ease;
+            border: none; 
+            cursor: pointer;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .button:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+        
+        .footer { 
+            background: var(--dark); 
+            color: white; 
+            text-align: center; 
+            padding: 2.5rem; 
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) { 
+            .two-col, .grid { grid-template-columns: 1fr; }
+            .tab-button { font-size: 0.9rem; padding: 1rem 0.75rem; min-width: 120px; }
+            .container { padding: 1.5rem; }
+            .card { padding: 1.5rem; }
+        }
+
+        ul { margin-left: 1.5rem; margin-top: 0.75rem; }
+        li { margin: 0.5rem 0; line-height: 1.7; }
+        p { margin: 0.75rem 0; line-height: 1.7; }
+        strong { color: var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 ECCB PTA Team Presentation</h1>
+        <div class="subtitle">AI-Enhanced Workflow Solutions</div>
+        <div class="time">📅 10:00 AM - 12:00 PM (2 Hours)</div>
+    </div>
+
+    <nav class="nav-tabs">
+        <button class="tab-button active" onclick="openTab(event, 'overview')">📋 Overview</button>
+        <button class="tab-button" onclick="openTab(event, 'pain-points')">🎯 Pain Points</button>
+        <button class="tab-button" onclick="openTab(event, 'solution')">💡 Our Approach</button>
+        <button class="tab-button" onclick="openTab(event, 'alternatives')">🔍 Alternatives</button>
+        <button class="tab-button" onclick="openTab(event, 'workflows')">🔄 Workflows</button>
+        <button class="tab-button" onclick="openTab(event, 'demos')">🎬 Demos</button>
+        <button class="tab-button" onclick="openTab(event, 'next')">✅ Next Steps</button>
+    </nav>
+
+    <div class="container">
+        <!-- OVERVIEW -->
+        <div id="overview" class="tab-content active">
+            <div class="card">
+                <h2>📋 Session Overview</h2>
+                
+                <div class="alert alert-info">
+                    <strong>🎯 Objective:</strong> Present a practical, integrated solution for the 5 identified pain points using existing infrastructure + selective AI tools
+                </div>
+
+                <h3>Session Structure (10:00 AM - 12:00 PM)</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>⏰ 10:00 - 10:30 AM | Presentation & Discussion</h4>
+                        <p>Review pain points, proposed approach, tool options, and implementation considerations</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>⏰ 10:30 - 11:00 AM | Live Demonstrations</h4>
+                        <p>Hands-on demonstration of Odoo Events, Email Marketing, and Projects modules</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>⏰ 11:00 - 11:30 AM | Interactive Workshop</h4>
+                        <p>Team provides real scenarios, we build workflows together in real-time</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>⏰ 11:30 AM - 12:00 PM | Q&A & Planning</h4>
+                        <p>Address concerns, discuss implementation timeline, and determine next steps</p>
+                    </div>
+                </div>
+
+                <h3>What We'll Cover Today</h3>
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>🎯 Problem Analysis</h4>
+                        <p>The 5 pain points and their impact on workflow efficiency</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>💻 Proposed Platform</h4>
+                        <p>Odoo Community Edition with Events, Email Marketing, and Projects modules</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🔍 Alternative Analysis</h4>
+                        <p>Why suggested platforms (ClickUp, Notion, etc.) may not fit our constraints</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🤖 Supporting Tools</h4>
+                        <p>Selective use of AI tools (Otter.ai, Claude, Notion) where appropriate</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>🔄 Practical Workflows</h4>
+                        <p>Realistic end-to-end processes with time estimates</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>📊 Resource Requirements</h4>
+                        <p>Honest assessment of time, infrastructure, and maintenance needs</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>🎯 Our Approach</h4>
+                    <ul>
+                        <li>✅ Leverage existing server infrastructure</li>
+                        <li>✅ Use open-source Odoo Community Edition</li>
+                        <li>✅ Centralize data in single platform</li>
+                        <li>✅ Add AI tools strategically (not comprehensively)</li>
+                        <li>✅ Be transparent about limitations and trade-offs</li>
+                        <li>✅ Focus on practical, sustainable solutions</li>
+                    </ul>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Important Context:</strong> While many tools offer "free" tiers, nothing is truly without cost. This presentation assumes we have existing server infrastructure. All solutions require investment of time, maintenance, and infrastructure resources.
+                </div>
+            </div>
+        </div>
+
+        <!-- PAIN POINTS -->
+        <div id="pain-points" class="tab-content">
+            <div class="card">
+                <h2>🎯 The 5 Identified Pain Points</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">Based on your requirements document:</p>
+                
+                <div class="grid">
+                    <div class="grid-item">
+                        <h4>#1: Conference/Meeting Registration</h4>
+                        <p><strong>Current Issue:</strong> Manual registration processing, individual email confirmations, spreadsheet tracking</p>
+                        <p><strong>Desired State:</strong> Automated confirmations, integrated dietary surveys, automatic reminders, real-time registration tracking</p>
+                        <span class="badge badge-primary">High Impact</span>
+                        <span class="badge badge-success">Odoo Can Address</span>
+                    </div>
+                    
+                    <div class="grid-item">
+                        <h4>#2: Follow-Up Emails Post Meetings</h4>
+                        <p><strong>Current Issue:</strong> Time-consuming manual email drafting, inconsistent follow-ups, no engagement tracking</p>
+                        <p><strong>Desired State:</strong> AI-assisted drafting OR template library, automated sending to attendees, open/click tracking</p>
+                        <span class="badge badge-primary">Medium Impact</span>
+                        <span class="badge badge-warning">Requires External AI</span>
+                    </div>
+                    
+                    <div class="grid-item">
+                        <h4>#3: Ideation</h4>
+                        <p><strong>Current Issue:</strong> Unstructured brainstorming, lost ideas, no collaboration framework</p>
+                        <p><strong>Desired State:</strong> AI ideation platform, structured collaboration, idea tracking and evaluation</p>
+                        <span class="badge badge-info">Medium Impact</span>
+                        <span class="badge badge-warning">Requires External Tools</span>
+                    </div>
+                    
+                    <div class="grid-item">
+                        <h4>#4: Workflow Design</h4>
+                        <p><strong>Current Issue:</strong> Ad-hoc processes, no standardization, unclear responsibilities</p>
+                        <p><strong>Desired State:</strong> AI-assisted workflow design, visual process maps, standardized procedures</p>
+                        <span class="badge badge-info">Medium Impact</span>
+                        <span class="badge badge-warning">Requires External AI</span>
+                    </div>
+                    
+                    <div class="grid-item">
+                        <h4>#5: Networking Management</h4>
+                        <p><strong>Current Issue:</strong> Scattered contacts, missed follow-ups, no relationship history</p>
+                        <p><strong>Desired State:</strong> Centralized contact database, automated reminders, relationship tracking, task integration</p>
+                        <span class="badge badge-primary">High Impact</span>
+                        <span class="badge badge-success">Odoo Can Address</span>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>📊 Common Themes</h4>
+                    <p><strong>What all pain points share:</strong></p>
+                    <ul>
+                        <li>Need for automation to reduce manual work</li>
+                        <li>Desire for centralized information management</li>
+                        <li>Request for AI assistance in creative/cognitive tasks</li>
+                        <li>Requirement for tracking and accountability</li>
+                        <li>Preference for integrated vs. scattered tools</li>
+                    </ul>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Solution Strategy:</strong> Use Odoo Community as the central platform for Pain Points #1, #2, and #5. Supplement with external AI tools for Pain Points #2, #3, and #4 where Odoo lacks native capabilities.
+                </div>
+            </div>
+        </div>
+
+        <!-- SOLUTION -->
+        <div id="solution" class="tab-content">
+            <div class="card">
+                <h2>💡 Our Proposed Approach</h2>
+                
+                <div class="alert alert-success">
+                    <strong>Core Strategy:</strong> Build on existing server infrastructure using Odoo Community Edition as the central platform, supplemented by selective external AI tools
+                </div>
+
+                <h3>Solution Architecture</h3>
+                
+                <div class="workflow-step">
+                    <div class="workflow-icon">🏛️</div>
+                    <div class="workflow-content">
+                        <h4>Odoo Community Edition (Self-Hosted)</h4>
+                        <p><strong>Modules:</strong> Events, Email Marketing, Projects</p>
+                        <p><strong>Role:</strong> Central database, event management, email campaigns, project tracking</p>
+                        <p><strong>Infrastructure:</strong> Uses existing server (no additional hosting cost)</p>
+                        <p><strong>Licensing:</strong> Open-source (no software licensing fees)</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">📧</div>
+                    <div class="workflow-content">
+                        <h4>SendGrid (Email Delivery Service)</h4>
+                        <p><strong>Purpose:</strong> SMTP server for Odoo email sending, delivery tracking, spam prevention</p>
+                        <p><strong>Integration:</strong> SMTP configuration in Odoo settings</p>
+                        <p><strong>Tier Options:</strong> Offers plans from limited-use to high-volume sending</p>
+                        <p><strong>Note:</strong> Required for self-hosted Odoo email functionality</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">🎙️</div>
+                    <div class="workflow-content">
+                        <h4>Otter.ai (Meeting Transcription)</h4>
+                        <p><strong>Purpose:</strong> AI-powered meeting transcription, summary generation, action item extraction</p>
+                        <p><strong>Integration:</strong> Manual export to Odoo (copy meeting notes)</p>
+                        <p><strong>Use Case:</strong> Pain Point #2 (meeting follow-ups)</p>
+                        <p><strong>Note:</strong> Offers limited monthly transcription minutes on basic tier</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">🤖</div>
+                    <div class="workflow-content">
+                        <h4>Claude AI (Content Generation)</h4>
+                        <p><strong>Purpose:</strong> Email drafting, workflow design, creative content generation</p>
+                        <p><strong>Integration:</strong> Manual copy-paste workflow</p>
+                        <p><strong>Use Case:</strong> Pain Points #2, #3, #4</p>
+                        <p><strong>Note:</strong> Offers limited daily usage on basic tier</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">📝</div>
+                    <div class="workflow-content">
+                        <h4>Notion (Team Collaboration)</h4>
+                        <p><strong>Purpose:</strong> Brainstorming workspace, team wiki, ideation collaboration</p>
+                        <p><strong>Integration:</strong> Export results to Odoo Projects</p>
+                        <p><strong>Use Case:</strong> Pain Point #3 (ideation)</p>
+                        <p><strong>Note:</strong> Basic tier has limited features; AI features require paid tier</p>
+                    </div>
+                </div>
+
+                <h3>What This Approach Addresses</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Pain Point</th>
+                        <th>Primary Solution</th>
+                        <th>Supporting Tools</th>
+                        <th>Implementation Complexity</th>
+                    </tr>
+                    <tr>
+                        <td><strong>#1 Registration</strong></td>
+                        <td>Odoo Events Module</td>
+                        <td>SendGrid for email delivery</td>
+                        <td><span class="badge badge-success">Straightforward</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#2 Follow-ups</strong></td>
+                        <td>Odoo Email Marketing</td>
+                        <td>Otter.ai (transcription)<br>Claude (drafting)</td>
+                        <td><span class="badge badge-warning">Moderate</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#3 Ideation</strong></td>
+                        <td>Notion + Claude</td>
+                        <td>Odoo Projects (storage)</td>
+                        <td><span class="badge badge-warning">Moderate</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#4 Workflows</strong></td>
+                        <td>Claude + Odoo Projects</td>
+                        <td>Notion (design docs)</td>
+                        <td><span class="badge badge-warning">Moderate</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#5 Networking</strong></td>
+                        <td>Odoo Projects Module</td>
+                        <td>Email Marketing for outreach</td>
+                        <td><span class="badge badge-success">Straightforward</span></td>
+                    </tr>
+                </table>
+
+                <h3>Realistic Assessment</h3>
+                <div class="two-col">
+                    <div class="pros">
+                        <h4>✓ Advantages of This Approach</h4>
+                        <ul>
+                            <li>Centralized data in single platform (Odoo)</li>
+                            <li>Leverages existing server infrastructure</li>
+                            <li>No per-user software licensing fees</li>
+                            <li>Complete data ownership and control</li>
+                            <li>Can scale across organization</li>
+                            <li>No vendor lock-in (open-source)</li>
+                            <li>Strong event management capabilities</li>
+                            <li>Built-in email tracking and analytics</li>
+                            <li>Flexible customization options</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>⚠ Limitations & Requirements</h4>
+                        <ul>
+                            <li>Requires 40+ hours initial setup/configuration</li>
+                            <li>2-5 minutes manual overhead per AI-assisted task</li>
+                            <li>Learning curve for Odoo platform</li>
+                            <li>Self-maintenance responsibility (no official support)</li>
+                            <li>Copy-paste workflows between external AI tools</li>
+                            <li>No native AI features in Odoo Community</li>
+                            <li>SendGrid SMTP setup required (15-30 min)</li>
+                            <li>Email sending limits on basic SendGrid tier</li>
+                            <li>External AI tools have usage limitations</li>
+                            <li>Monthly maintenance time required (2-4 hours)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Important Clarification:</strong> This approach minimizes recurring subscription costs by using open-source software and existing infrastructure. However, it requires significant time investment for setup, training, and ongoing maintenance. These time costs should be factored into any decision.
+                </div>
+            </div>
+        </div>
+
+        <!-- ALTERNATIVES -->
+        <div id="alternatives" class="tab-content">
+            <div class="card">
+                <h2>🔍 Analysis of Alternative Platforms</h2>
+                <p style="font-size: 1.05rem;">Your requirements document mentioned several platforms. Here's why they may not fit our constraints:</p>
+
+                <h3>ClickUp</h3>
+                <div class="grid-item">
+                    <p><strong>What it offers:</strong> Project management, task tracking, goals, docs, basic automation</p>
+                    <p><strong>Limitations for our use case:</strong></p>
+                    <ul>
+                        <li>❌ No dedicated event management (Pain Point #1)</li>
+                        <li>❌ Limited email marketing capabilities (Pain Point #2)</li>
+                        <li>❌ Basic email tracking compared to dedicated tools</li>
+                        <li>❌ Subscription required for team features ($5-12/user/month)</li>
+                        <li>❌ Data stored on ClickUp servers (no self-hosting option)</li>
+                        <li>⚠️ Would need additional tools for events and email campaigns</li>
+                    </ul>
+                </div>
+
+                <h3>Wrike</h3>
+                <div class="grid-item">
+                    <p><strong>What it offers:</strong> Enterprise project management, resource planning, reporting</p>
+                    <p><strong>Limitations for our use case:</strong></p>
+                    <ul>
+                        <li>❌ No event management functionality</li>
+                        <li>❌ No email marketing capabilities</li>
+                        <li>❌ Expensive ($9.80-24.80/user/month)</li>
+                        <li>❌ Cloud-only (no self-hosting option)</li>
+                        <li>❌ Requires additional tools for 3 of 5 pain points</li>
+                        <li>⚠️ Primarily designed for enterprise software development teams</li>
+                    </ul>
+                </div>
+
+                <h3>Notion</h3>
+                <div class="grid-item">
+                    <p><strong>What it offers:</strong> Collaborative workspace, wikis, databases, AI writing assistant (paid)</p>
+                    <p><strong>Limitations for our use case:</strong></p>
+                    <ul>
+                        <li>❌ No event management with registration/ticketing</li>
+                        <li>❌ No email marketing or mass email capabilities</li>
+                        <li>❌ No email tracking (opens, clicks, bounces)</li>
+                        <li>❌ AI features require paid tier ($10/user/month)</li>
+                        <li>✅ Good for ideation and collaboration (Pain Point #3)</li>
+                        <li>⚠️ Would need to add 2-3 other tools for complete solution</li>
+                    </ul>
+                </div>
+
+                <h3>Zapier</h3>
+                <div class="grid-item">
+                    <p><strong>What it offers:</strong> Automation between different apps, workflow integration</p>
+                    <p><strong>Limitations for our use case:</strong></p>
+                    <ul>
+                        <li>❌ Not a platform itself - only connects other platforms</li>
+                        <li>❌ Requires purchasing/subscribing to multiple other tools</li>
+                        <li>❌ Complex to set up and maintain multi-tool workflows</li>
+                        <li>❌ Paid tiers required for reasonable automation ($19.99-103.50/month)</li>
+                        <li>⚠️ Each automated task ("Zap") counts toward monthly limits</li>
+                        <li>⚠️ If any connected service fails, entire workflow breaks</li>
+                    </ul>
+                </div>
+
+                <h3>Shortwave / Mailbutler</h3>
+                <div class="grid-item">
+                    <p><strong>What they offer:</strong> AI-powered email management, inbox organization</p>
+                    <p><strong>Limitations for our use case:</strong></p>
+                    <ul>
+                        <li>❌ Email client tools only - no event management</li>
+                        <li>❌ No project tracking or collaboration features</li>
+                        <li>❌ Designed for personal email, not mass email campaigns</li>
+                        <li>❌ Subscription required ($7-15/month per user)</li>
+                        <li>⚠️ Only addresses small part of Pain Point #2</li>
+                        <li>⚠️ Would need 3-4 additional tools for complete solution</li>
+                    </ul>
+                </div>
+
+                <h3>Edraw.AI / Fyxer</h3>
+                <div class="grid-item">
+                    <p><strong>What they offer:</strong> AI-powered diagramming and workflow visualization</p>
+                    <p><strong>Limitations for our use case:</strong></p>
+                    <ul>
+                        <li>❌ Specialized tools for diagram creation only</li>
+                        <li>❌ No event, email, or project management features</li>
+                        <li>❌ Subscription required for full features</li>
+                        <li>✅ Could supplement Pain Point #4 (workflow design)</li>
+                        <li>⚠️ Would need complete separate platform for other 4 pain points</li>
+                    </ul>
+                </div>
+
+                <h3>Why Multiple Tools Don't Work Well</h3>
+                <div class="highlight-box">
+                    <h4>The Multi-Tool Problem</h4>
+                    <p><strong>If we tried to piece together specialized tools:</strong></p>
+                    <ul>
+                        <li>❌ Data scattered across 5+ different platforms</li>
+                        <li>❌ Multiple logins, interfaces to learn</li>
+                        <li>❌ No single source of truth</li>
+                        <li>❌ Difficult to track relationships (e.g., which attendees became project collaborators)</li>
+                        <li>❌ Multiple subscription fees add up quickly</li>
+                        <li>❌ Integration points can break when any service updates</li>
+                        <li>❌ Vendor lock-in across multiple providers</li>
+                        <li>❌ Complex data export if switching solutions</li>
+                    </ul>
+                </div>
+
+                <h3>Why Odoo Makes More Sense</h3>
+                <div class="alert alert-success">
+                    <strong>Advantages over multi-tool approach:</strong>
+                    <ul style="margin-top: 1rem;">
+                        <li>✅ <strong>Centralized:</strong> All data in one database</li>
+                        <li>✅ <strong>Integrated:</strong> Modules designed to work together</li>
+                        <li>✅ <strong>Self-hosted:</strong> Uses existing server infrastructure</li>
+                        <li>✅ <strong>Open-source:</strong> No per-user licensing fees</li>
+                        <li>✅ <strong>Comprehensive:</strong> Addresses 3 of 5 pain points natively</li>
+                        <li>✅ <strong>Flexible:</strong> Can add capabilities without switching platforms</li>
+                        <li>✅ <strong>Data sovereignty:</strong> Complete control over all information</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-table">
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Requirement</th>
+                            <th>Our Approach (Odoo+)</th>
+                            <th>Multi-Tool Approach</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Event Management</strong></td>
+                            <td>✅ Built into Odoo Events</td>
+                            <td>⚠️ Requires Eventbrite, Hopin, or similar ($)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Email Marketing</strong></td>
+                            <td>✅ Built into Odoo</td>
+                            <td>⚠️ Requires Mailchimp, SendGrid, etc. ($)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Project Management</strong></td>
+                            <td>✅ Built into Odoo Projects</td>
+                            <td>⚠️ Requires ClickUp, Asana, etc. ($)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI Assistance</strong></td>
+                            <td>⚠️ External tools (Otter, Claude, Notion)</td>
+                            <td>⚠️ External tools (same or similar)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Location</strong></td>
+                            <td>✅ All in one database on our server</td>
+                            <td>❌ Scattered across multiple cloud providers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Integration Complexity</strong></td>
+                            <td>✅ Native module integration</td>
+                            <td>❌ Complex Zapier workflows or manual work</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recurring Costs</strong></td>
+                            <td>SMTP service only (SendGrid tier)</td>
+                            <td>Multiple subscriptions ($50-150/month)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- WORKFLOWS -->
+        <div id="workflows" class="tab-content">
+            <div class="card">
+                <h2>🔄 Practical Workflows</h2>
+                <p style="font-size: 1.05rem; margin-bottom: 2rem;">Here's how each pain point would be addressed with realistic time estimates:</p>
+
+                <h3>Workflow #1: Event Registration (Pain Point #1)</h3>
+                <div class="workflow-step">
+                    <div class="workflow-icon">1</div>
+                    <div class="workflow-content">
+                        <h4>Initial Setup (One-Time)</h4>
+                        <p><strong>Tasks:</strong> Create event in Odoo, configure registration form fields, set up email templates</p>
+                        <p><strong>Time Required:</strong> 45-60 minutes for first event</p>
+                        <p><strong>Subsequent Events:</strong> 15-20 minutes (duplicate and modify)</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">2</div>
+                    <div class="workflow-content">
+                        <h4>Automated Operations</h4>
+                        <p><strong>What happens automatically once configured:</strong></p>
+                        <ul>
+                            <li>Attendee registers → Confirmation email sent instantly</li>
+                            <li>Registration data captured in database</li>
+                            <li>Registration spreadsheet updates in real-time</li>
+                            <li>3-day reminder sent automatically</li>
+                            <li>1-day reminder sent automatically</li>
+                            <li>Email opens/clicks tracked</li>
+                        </ul>
+                        <p><strong>Manual Work Per Event:</strong> Essentially none after setup</p>
+                    </div>
+                </div>
+
+                <h3>Workflow #2: Meeting Follow-Ups (Pain Point #2)</h3>
+                <div class="workflow-step">
+                    <div class="workflow-icon">1</div>
+                    <div class="workflow-content">
+                        <h4>During Meeting</h4>
+                        <p><strong>Task:</strong> Record meeting with Otter.ai</p>
+                        <p><strong>Time Required:</strong> Automatic during meeting (0 active time)</p>
+                        <p><strong>Output:</strong> AI-generated transcript, summary, action items</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">2</div>
+                    <div class="workflow-content">
+                        <h4>After Meeting</h4>
+                        <p><strong>Tasks:</strong></p>
+                        <ul>
+                            <li>Create mailing list of attendees in Odoo (2 minutes)</li>
+                            <li>Copy Otter summary to Claude, request email draft (1 minute)</li>
+                            <li>Review and customize Claude's draft (2 minutes)</li>
+                            <li>Paste into Odoo Email Marketing, send (1 minute)</li>
+                        </ul>
+                        <p><strong>Total Time:</strong> 5-7 minutes per meeting follow-up</p>
+                        <p><strong>Email Tracking:</strong> Automatic (opens, clicks, bounces)</p>
+                    </div>
+                </div>
+
+                <h3>Workflow #3: Ideation (Pain Point #3)</h3>
+                <div class="workflow-step">
+                    <div class="workflow-icon">1</div>
+                    <div class="workflow-content">
+                        <h4>Brainstorming Session</h4>
+                        <p><strong>Tools:</strong> Claude for AI-generated ideas, Notion for team collaboration</p>
+                        <p><strong>Process:</strong> Ask Claude for ideas → team discusses and adds own ideas in Notion → vote/refine</p>
+                        <p><strong>Time Required:</strong> 30-60 minutes (team session)</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">2</div>
+                    <div class="workflow-content">
+                        <h4>Documentation</h4>
+                        <p><strong>Tasks:</strong> Export winning ideas from Notion, create tasks in Odoo Projects, attach supporting documents</p>
+                        <p><strong>Time Required:</strong> 15-20 minutes</p>
+                        <p><strong>Ongoing:</strong> Track idea implementation in Odoo Projects</p>
+                    </div>
+                </div>
+
+                <h3>Workflow #4: Workflow Design (Pain Point #4)</h3>
+                <div class="workflow-step">
+                    <div class="workflow-icon">1</div>
+                    <div class="workflow-content">
+                        <h4>Initial Design</h4>
+                        <p><strong>Task:</strong> Ask Claude to design workflow based on requirements</p>
+                        <p><strong>Time Required:</strong> 10-15 minutes (including refinement)</p>
+                        <p><strong>Output:</strong> Text workflow description + visual HTML flowchart</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">2</div>
+                    <div class="workflow-content">
+                        <h4>Implementation</h4>
+                        <p><strong>Tasks:</strong> Create project in Odoo, define stages matching workflow, set up automated actions, create task templates</p>
+                        <p><strong>Time Required:</strong> 60-90 minutes for first workflow</p>
+                        <p><strong>Subsequent Workflows:</strong> 30-45 minutes (using first as template)</p>
+                    </div>
+                </div>
+
+                <h3>Workflow #5: Networking (Pain Point #5)</h3>
+                <div class="workflow-step">
+                    <div class="workflow-icon">1</div>
+                    <div class="workflow-content">
+                        <h4>Contact Management</h4>
+                        <p><strong>Tasks:</strong> Add contact to Odoo, create follow-up task with due date, log interaction notes</p>
+                        <p><strong>Time Required:</strong> 2-3 minutes per new contact</p>
+                        <p><strong>Automated:</strong> Email reminder when follow-up task is due</p>
+                    </div>
+                </div>
+
+                <div class="scenario-box">
+                    <h4>📋 Example: Caribbean Education Conference</h4>
+                    <p><strong>Scenario:</strong> 2-day conference, 100 expected attendees, 5 workshop tracks, dietary restrictions, name badges</p>
+                    <p><strong>Setup Time:</strong> 45 minutes (first time), 15 minutes (subsequent similar events)</p>
+                    <p><strong>Result:</strong> All 100 registrations processed automatically, confirmations sent instantly, reminders scheduled, dietary preferences tracked, badge information exported</p>
+                    <p><strong>Time Saved:</strong> Compared to manual processing at 11 min/person = ~18 hours saved</p>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Key Insight:</strong> Initial setup requires significant time investment. However, once workflows are established, ongoing time per task is minimal and the system scales well.
+                </div>
+            </div>
+        </div>
+
+        <!-- DEMOS -->
+        <div id="demos" class="tab-content">
+            <div class="card">
+                <h2>🎬 Live Demonstration Plan</h2>
+                <p style="font-size: 1.05rem; margin-bottom: 2rem;"><strong>10:30 - 11:00 AM:</strong> I'll demonstrate these workflows live in Odoo</p>
+
+                <div class="scenario-box">
+                    <h4>Demo #1: Create Event with Registration</h4>
+                    <p><strong>What I'll demonstrate:</strong></p>
+                    <ol>
+                        <li>Create new event in Odoo Events module</li>
+                        <li>Configure registration form (name, email, organization, dietary preferences, workshop selection)</li>
+                        <li>Set up email templates (confirmation, reminders)</li>
+                        <li>Configure automated actions (send confirmation on registration, send reminders at intervals)</li>
+                        <li>Publish event and show public registration page</li>
+                        <li>Register as a test attendee (live)</li>
+                        <li>Show instant confirmation email received</li>
+                        <li>Show registration data captured in backend</li>
+                        <li>Show email tracking dashboard</li>
+                    </ol>
+                    <p><strong>Time:</strong> ~15 minutes</p>
+                </div>
+
+                <div class="scenario-box">
+                    <h4>Demo #2: Email Marketing for Meeting Follow-Up</h4>
+                    <p><strong>What I'll demonstrate:</strong></p>
+                    <ol>
+                        <li>Show sample Otter.ai transcription from a mock meeting</li>
+                        <li>Show AI-generated summary and action items</li>
+                        <li>Create mailing list in Odoo Email Marketing</li>
+                        <li>Add mock attendees to list</li>
+                        <li>Show how to use Claude to draft email (live)</li>
+                        <li>Paste draft into Odoo, customize</li>
+                        <li>Send to mailing list</li>
+                        <li>Show tracking dashboard (opens, clicks, delivery status)</li>
+                        <li>Demonstrate how to create follow-up list for non-openers</li>
+                    </ol>
+                    <p><strong>Time:</strong> ~12 minutes</p>
+                </div>
+
+                <div class="scenario-box">
+                    <h4>Demo #3: Project Tracking and Task Management</h4>
+                    <p><strong>What I'll demonstrate:</strong></p>
+                    <ol>
+                        <li>Create new project in Odoo Projects</li>
+                        <li>Set up project stages/pipeline</li>
+                        <li>Create tasks with descriptions, assignments, due dates</li>
+                        <li>Show Kanban board view</li>
+                        <li>Demonstrate task dependencies</li>
+                        <li>Show how to log time and track progress</li>
+                        <li>Set up automated reminders</li>
+                        <li>Show reporting/analytics</li>
+                    </ol>
+                    <p><strong>Time:</strong> ~10 minutes</p>
+                </div>
+
+                <h3>Interactive Workshop (11:00 - 11:30 AM)</h3>
+                <div class="highlight-box">
+                    <h4>🎯 Your Turn to Drive</h4>
+                    <p><strong>Bring your real scenarios!</strong> Examples:</p>
+                    <ul>
+                        <li>"We have a faculty development workshop next month with 50 attendees"</li>
+                        <li>"We need to follow up with 10 potential donors after our fundraising event"</li>
+                        <li>"We want to track our library digitization project across 6 months"</li>
+                        <li>"We need to design a workflow for processing student research requests"</li>
+                    </ul>
+                    <p style="margin-top: 1.5rem;"><strong>I'll build these workflows with you in real-time, showing exactly how long each step takes and what the end result looks like.</strong></p>
+                </div>
+
+                <h3>Sample Meeting Transcript (For Demo #2)</h3>
+                <div style="background: white; border: 2px solid var(--light); padding: 2rem; border-radius: 12px; margin-top: 1.5rem;">
+                    <h4 style="color: var(--primary);">Partnership Discussion Meeting</h4>
+                    <p><strong>Date:</strong> January 15, 2025 | <strong>Duration:</strong> 55 minutes</p>
+                    <p><strong>Attendees:</strong> 5 people from 2 institutions</p>
+                    
+                    <p style="margin-top: 1.5rem;"><strong>AI Summary (from Otter.ai):</strong></p>
+                    <p>Discussion focused on potential collaboration for shared digital resources. Key agreements reached: joint access to research databases, cost-sharing arrangement, student exchange program for research skills training. Both parties committed to drafting memorandum of understanding.</p>
+                    
+                    <p style="margin-top: 1.5rem;"><strong>Action Items Extracted:</strong></p>
+                    <ul style="margin-top: 0.5rem;">
+                        <li><strong>[Institution A]:</strong> Draft MOU outlining partnership terms (Due: January 30)</li>
+                        <li><strong>[Institution B]:</strong> Secure administrative approval for cost-sharing (Due: February 15)</li>
+                        <li><strong>[Both]:</strong> Develop technical integration plan for database access (Due: February 28)</li>
+                        <li><strong>[Both]:</strong> Schedule follow-up meeting to review MOU (Proposed: February 20)</li>
+                    </ul>
+                    
+                    <p style="margin-top: 1.5rem;"><em>This transcript will be used to show how Claude can draft a professional follow-up email in approximately 1 minute.</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEXT STEPS -->
+        <div id="next" class="tab-content">
+            <div class="card">
+                <h2>✅ Next Steps & Considerations</h2>
+
+                <h3>Decision Framework</h3>
+                <div class="two-col">
+                    <div class="pros">
+                        <h4>✓ This Approach Makes Sense IF:</h4>
+                        <ul>
+                            <li>Minimizing recurring costs is priority</li>
+                            <li>You need integrated events + email + projects</li>
+                            <li>Data sovereignty is important</li>
+                            <li>Team has technical capacity or can develop it</li>
+                            <li>Can invest 40+ hours for initial setup</li>
+                            <li>Acceptable to have 2-5 min overhead for AI tasks</li>
+                            <li>Comfortable with self-maintenance</li>
+                            <li>Want to avoid vendor lock-in</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>⚠ Consider Alternatives IF:</h4>
+                        <ul>
+                            <li>Need official vendor support immediately</li>
+                            <li>Cannot allocate 40 hours for setup</li>
+                            <li>Want fully automated AI (no manual steps)</li>
+                            <li>Prefer managed cloud solutions</li>
+                            <li>Only need 1-2 of the 5 pain points solved</li>
+                            <li>Lack technical team member</li>
+                            <li>Need solution operational within 1 week</li>
+                            <li>Willing to pay for convenience</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem;">Next Steps & Considerations</h3>
+                
+                <div class="workflow-step">
+                    <div class="workflow-icon">1</div>
+                    <div class="workflow-content">
+                        <h4>Evaluate Feasibility</h4>
+                        <p>Assess infrastructure availability, technical capacity, and team readiness</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">2</div>
+                    <div class="workflow-content">
+                        <h4>Determine Realistic Costs</h4>
+                        <p>Calculate hosting, potential tool upgrades, and time investment required</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">3</div>
+                    <div class="workflow-content">
+                        <h4>Pilot Approach</h4>
+                        <p>Consider starting with one pain point to test feasibility before full implementation</p>
+                    </div>
+                </div>
+
+                <div class="workflow-step">
+                    <div class="workflow-icon">4</div>
+                    <div class="workflow-content">
+                        <h4>Plan Training & Support</h4>
+                        <p>Ensure team has necessary training and ongoing support resources</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem;">Implementation Considerations</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Requirement</th>
+                        <th>Consideration</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Infrastructure</strong></td>
+                        <td>Server/hosting</td>
+                        <td>Ongoing cost and maintenance</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Setup Time</strong></td>
+                        <td>Significant initial investment</td>
+                        <td>Configuration, integration, testing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Training</strong></td>
+                        <td>Team learning curve</td>
+                        <td>Time for adoption and proficiency</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Maintenance</strong></td>
+                        <td>Ongoing updates and support</td>
+                        <td>Internal resource allocation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tool Limitations</strong></td>
+                        <td>Basic tier restrictions</td>
+                        <td>May require paid upgrades over time</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Integration</strong></td>
+                        <td>Manual steps between tools</td>
+                        <td>Additional time per workflow</td>
+                    </tr>
+                </table>
+
+                <div style="text-align: center; margin-top: 3rem; padding: 3rem; background: var(--gradient); border-radius: 16px; color: white;">
+                    <h2 style="color: white; margin-bottom: 1rem;">🚀 Questions?</h2>
+                    <p style="font-size: 1.3rem; margin-bottom: 2rem;">Let's discuss your concerns and move to live demonstrations!</p>
+                    <button class="button" onclick="openTab(event, 'demos')" style="background: white; color: var(--primary); font-size: 1.1rem; padding: 1.1rem 2rem;">
+                        View Demo Plan →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem;">ECCB PTA Team Presentation</p>
+        <p style="opacity: 0.9;">AI-Enhanced Workflow Solutions | January 2025</p>
+        <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.95rem;">Session Duration: 10:00 AM - 12:00 PM</p>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var tabContent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            var tabButtons = document.getElementsByClassName("tab-button");
+            for (var i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Add print/export button
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ ECCB PTA Team Presentation loaded successfully');
+            console.log('📊 7 interactive sections available');
+            console.log('⏰ Session: 10:00 AM - 12:00 PM');
+        });
+    </script>
+</body>
+</html>
